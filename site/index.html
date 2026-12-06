@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
+  <title>Luxurus — Minecraft-клиент для 1.21.4</title>
+  <meta name="description" content="LUXURUS CLIENT — современный Fabric-клиент для Minecraft 1.21.4: удобный GUI, HUD-элементы, AutoBuy и лаунчер в один клик." />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="bg"><div class="grid"></div></div>
+  <nav class="nav" id="nav"></nav>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="hud-layer" aria-hidden="true">
+      <div class="ruler-x"><span>-1200</span><span>-800</span><span>-400</span><span>0</span><span>400</span><span>800</span><span>1200</span></div>
+      <div class="ruler-y"><span>270</span><span>000</span><span>090</span><span>180</span></div>
+      <span class="hud-tag" style="top:100px;left:4%">HUD · 01 &nbsp; SNAP 8</span>
+      <span class="hud-tag" style="top:100px;right:4%">EDIT MODE · 1920 × 1080</span>
+
+      <div class="hud wm" style="top:140px;left:6%">luxurus client<s>/</s>14 <small>ms</small><s>/</s>144 FPS</div>
+      <div class="hud" style="top:200px;left:3%">
+        <h6>Keybinds <span>3</span></h6>
+        <div class="r"><span>Aura</span><span>R</span></div>
+        <div class="r"><span>TargetESP</span><span>⇧ K</span></div>
+        <div class="r"><span>AutoBuy</span><span>B</span></div>
+      </div>
+      <div class="hud" style="top:350px;left:8%">
+        <h6>Potions</h6>
+        <div class="r"><span>Strength II</span><span>0:30</span></div>
+        <div class="r"><span>Speed II</span><span>0:20</span></div>
+        <div class="r"><span>Resistance</span><span>0:45</span></div>
+      </div>
+      <div class="hud" style="top:150px;right:5%">
+        <h6>Staff <span>2</span></h6>
+        <div class="r"><span>Admin</span><span>vanish</span></div>
+        <div class="r"><span>Moder</span><span>online</span></div>
+      </div>
+      <div class="hud" style="top:280px;right:3%">
+        <h6>Cooldowns</h6>
+        <div class="r"><span>Ender Pearl</span><span>0:16</span></div>
+        <div class="r"><span>Golden Apple</span><span>0:30</span></div>
+        <div class="r"><span>Chorus</span><span>0:08</span></div>
+      </div>
+      <div class="hud" style="top:440px;right:9%">
+        <h6>Target</h6>
+        <div class="r"><span>Steve_2010</span><span>14 HP</span></div>
+        <div class="bar"><i style="width:62%"></i></div>
+      </div>
+      <div class="hud" style="top:520px;left:4%">
+        <h6>Waypoints</h6>
+        <div class="r"><span>Spawn</span><span>812m</span></div>
+        <div class="r"><span>Friend</span><span>64m</span></div>
+      </div>
+    </div>
+
+    <div class="hero-copy">
+      <h1 class="reveal">Luxurus sets<br /><em>the pace</em></h1>
+      <p class="reveal">Современный клиент для Minecraft <span data-cfg="mcVersion">1.21.4</span> с аккуратными визуалами, высоким FPS и интерфейсом, который настраивается под тебя до мелочей.</p>
+      <div class="cta reveal">
+        <a class="btn btn-white btn-lg" href="#features">Изучить Luxurus <span class="arr">→</span></a>
+      </div>
+    </div>
+
+    <div class="window reveal" id="gui">
+      <aside class="w-side">
+        <div class="w-brand">Luxurus</div>
+        <div class="w-label">Категории</div>
+        <div class="w-cat active" data-cat="all">Все <small id="cnt-all"></small></div>
+        <div class="w-cat" data-cat="Combat">Combat</div>
+        <div class="w-cat" data-cat="Movement">Movement</div>
+        <div class="w-cat" data-cat="Player">Player</div>
+        <div class="w-cat" data-cat="Render">Render</div>
+        <div class="w-cat" data-cat="Misc">Misc</div>
+        <div class="w-label">Клиент</div>
+        <div class="w-cat">Конфиги</div>
+        <div class="w-cat">Друзья</div>
+        <div class="w-cat">Метки</div>
+        <div class="w-user"><div class="av">S</div><div>LuxPlayer<small>навсегда</small></div></div>
+      </aside>
+      <div class="w-main">
+        <div class="w-top">
+          <div class="w-search"><span>Поиск модулей</span><span class="kbd">Ctrl K</span></div>
+          <span class="kbd">R⇧</span>
+        </div>
+        <div class="w-grid" id="mods"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ ФУНКЦИИ ============ -->
+  <section class="block center" id="features">
+    <span class="eyebrow reveal">Функции</span>
+    <h2 class="reveal">Продвинутые возможности</h2>
+    <p class="lead reveal">Подобранный набор модулей: стабильно, отзывчиво и без лишней нагрузки на компьютер.</p>
+  </section>
+  <div class="ticker reveal" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+  <section class="block" style="padding-top:0">
+    <div class="feats reveal">
+      <div class="feat"><span class="n">01</span><h3>Игровой GUI</h3><p>Встроенное меню на правый Shift: настройка каждого модуля, темы и бинды прямо в игре.</p></div>
+      <div class="feat"><span class="n">02</span><h3>HUD элементы</h3><p>Ватермарка, бинды, зелья, кулдауны, таргет и метки — двигаются и настраиваются как хочешь.</p></div>
+      <div class="feat"><span class="n">03</span><h3>AutoBuy</h3><p>Скупка лотов по своим ценам, автопарсер, перепродажа и настраиваемая скорость обновления аукциона.</p></div>
+      <div class="feat"><span class="n">04</span><h3>Лаунчер</h3><p>Сам ставит Java, Minecraft, Fabric и клиент. Аккаунт привязывается к ПК — доступ никто не уведёт.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ ЦЕНЫ ============ -->
+  <section class="block center" id="pricing">
+    <span class="eyebrow reveal">Цены</span>
+    <h2 class="reveal">Простые цены</h2>
+    <p class="lead reveal">Одна подписка. Все возможности.</p>
+    <div class="seg reveal"><span class="on">СТАБИЛЬНАЯ · <span data-cfg="mcVersion">1.21.4</span></span><span>FABRIC</span></div>
+    <div class="plans" id="plans"></div>
+  </section>
+
+  <!-- ============ ПОМОЩЬ ============ -->
+  <section class="block" id="help">
+    <div class="center">
+      <span class="eyebrow reveal">Поддержка</span>
+      <h2 class="reveal">Нужна помощь?</h2>
+      <p class="lead reveal">Ответы на частые вопросы. Если чего-то не хватает — напиши нам.</p>
+    </div>
+    <div class="contacts">
+      <a class="contact reveal" id="c-discord" target="_blank" rel="noopener"><h3>Discord</h3><p>Живой чат, конфиги и помощь от команды и сообщества.</p><span class="go">Открыть Discord <span>→</span></span></a>
+      <a class="contact reveal" id="c-tg" target="_blank" rel="noopener"><h3>Telegram</h3><p>Поддержка в личных сообщениях по оплате и установке.</p><span class="go">Открыть Telegram <span>→</span></span></a>
+      <a class="contact reveal" href="/cabinet"><h3>Профиль</h3><p>Подписка, активация ключа и настройки аккаунта в одном месте.</p><span class="go">Открыть профиль <span>→</span></span></a>
+    </div>
+    <div class="faq" id="faq"></div>
+  </section>
+
+  <footer class="site">
+    <div class="foot-cols">
+      <div><a href="/" class="logo" style="padding:0" id="foot-logo">Luxurus</a><p class="muted" style="font-size:13px;margin-top:10px;max-width:260px">Fabric-клиент для Minecraft 1.21.4.</p></div>
+      <div><h5>Продукт</h5><a href="#features">Функции</a><a href="#pricing">Цены</a></div>
+      <div><h5>Аккаунт</h5><a href="/login">Войти</a><a href="/login#register">Регистрация</a><a href="/cabinet">Кабинет</a></div>
+      <div><h5>Связь</h5><a id="f-discord" target="_blank" rel="noopener">Discord</a><a id="f-tg" target="_blank" rel="noopener">Telegram</a></div>
+    </div>
+    <div class="wordmark">Luxurus</div>
+    <div class="copy"><span>© <span id="year"></span> LUXURUS CLIENT</span><span>Не связан с Mojang и Microsoft</span></div>
+  </footer>
+
+  <script src="/config.js"></script>
+  <script src="/common.js"></script>
+  <script>
+    const C = window.LUX;
+    const buy = C.buyUrl || C.discord;
+    const tg = C.telegram || C.discord;
+    document.querySelectorAll('[data-cfg]').forEach((el) => { if (C[el.dataset.cfg]) el.textContent = C[el.dataset.cfg]; });
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelector('.w-brand').innerHTML = LOGO_SVG.replace('<svg', '<svg width="16" height="16"') + 'Luxurus';
+    document.getElementById('foot-logo').innerHTML = LOGO_SVG + 'Luxurus';
+    for (const [id, url] of [['c-discord', C.discord], ['f-discord', C.discord], ['c-tg', tg], ['f-tg', tg]]) document.getElementById(id).href = url;
+
+    // ---- мокап GUI: реальные модули клиента, клик переключает
+    const MODS = [
+      ['Combat', 'Aura', 'Атака целей с плавной ротацией', 1], ['Combat', 'TargetESP', '12 режимов подсветки цели', 1],
+      ['Combat', 'TriggerBot', 'Удар при наведении на цель', 0], ['Combat', 'AutoTotem', 'Тотем в руку при низком HP', 1],
+      ['Combat', 'ItemHelper', 'Бинды на зелья и предметы', 0], ['Combat', 'NoVelocity', 'Убирает отдачу от ударов', 0],
+      ['Movement', 'Sprint', 'Автоматический бег', 1], ['Movement', 'NoSlow', 'Без замедления при еде и щите', 1],
+      ['Movement', 'ElytraMotion', 'Управление полётом на элитрах', 0], ['Movement', 'Speed', 'Ускорение передвижения', 0],
+      ['Player', 'ClickAction', 'Перл и друзья на колёсико', 1], ['Player', 'HelpMessage', 'Метки от друзей из чата', 1],
+      ['Player', 'AutoTool', 'Лучший инструмент сам', 0], ['Player', 'ChestStealer', 'Быстро забирает лут', 0],
+      ['Render', 'EntityESP', 'Неймтеги, броня и друзья', 1], ['Render', 'WaterMark', 'Пинг и FPS в капсуле', 1],
+      ['Render', 'Trajectories', 'Траектория снарядов', 0], ['Render', 'ShulkerPreview', 'Содержимое шалкера', 0],
+      ['Misc', 'AutoBuy', 'Скупка лотов на аукционе', 1], ['Misc', 'RPSpoofer', 'Обход серверного ресурспака', 0],
+      ['Misc', 'NameProtect', 'Скрывает твой ник', 0], ['Misc', 'FreeCam', 'Свободная камера', 0],
+    ];
+    const on = new Set(MODS.filter((m) => m[3]).map((m) => m[1]));
+    let cat = 'all';
+    function drawMods() {
+      const list = MODS.filter((m) => cat === 'all' || m[0] === cat).slice(0, 12);
+      document.getElementById('mods').innerHTML = list.map(([c, n, d]) =>
+        `<div class="mod ${on.has(n) ? 'on' : ''}" data-n="${n}"><div class="t">${n}<span class="sw"></span></div><p>${d}</p></div>`).join('');
+    }
+    document.getElementById('cnt-all').textContent = MODS.length;
+    document.getElementById('mods').onclick = (e) => {
+      const m = e.target.closest('.mod'); if (!m) return;
+      on.has(m.dataset.n) ? on.delete(m.dataset.n) : on.add(m.dataset.n); drawMods();
+    };
+    document.querySelectorAll('.w-cat[data-cat]').forEach((el) => el.onclick = () => {
+      cat = el.dataset.cat;
+      document.querySelectorAll('.w-cat').forEach((x) => x.classList.toggle('active', x === el));
+      drawMods();
+    });
+    drawMods();
+
+    // ---- бегущая строка
+    const chips = ['Игровой GUI', 'HUD элементы', 'AutoBuy', 'TargetESP', 'Метки .way', 'Друзья', 'Привязка к ПК', 'Лаунчер', 'Высокий FPS', 'Темы', 'Бинды', 'Конфиги'];
+    document.getElementById('ticker').innerHTML = [...chips, ...chips].map((c) => `<span>${c}</span>`).join('');
+
+    // ---- тарифы
+    const PERKS = ['Полный доступ ко всем модулям', 'Регулярные обновления', 'Лаунчер в один клик', 'Поддержка в Discord'];
+    document.getElementById('plans').innerHTML = C.plans.map((p) => `
+      <div class="plan reveal ${p.hot ? 'hot' : ''}">
+        <div class="head"><span>LUXURUS CLIENT · ${esc(p.title)}</span>${p.hot ? '<span class="badge-w">ВЫГОДНО</span>' : ''}</div>
+        <div class="price">${esc(p.price)}<small>₽</small></div>
+        <div class="per">${esc(p.per)}</div>
+        <ul>${PERKS.map((x) => `<li>${x}</li>`).join('')}</ul>
+        <a class="btn ${p.hot ? 'btn-white' : ''}" href="${esc(buy)}" target="_blank" rel="noopener">Купить <span class="arr">→</span></a>
+        <div class="note">После оплаты получишь ключ — активируй его в профиле</div>
+      </div>`).join('');
+
+    // ---- FAQ
+    const FAQ = [
+      ['Как установить клиент?', 'Зарегистрируйся, активируй ключ в профиле, скачай лаунчер и войди под своим аккаунтом. Лаунчер сам установит Java 21, Minecraft, Fabric и клиент.'],
+      ['Где получить помощь?', 'Пиши в Discord или Telegram — ссылки выше. Отвечаем по оплате, установке и настройке.'],
+      ['Как сбросить HWID?', 'Аккаунт привязывается к ПК при первом входе в лаунчер. Чтобы перенести его на другой компьютер, напиши в поддержку — сбросим привязку.'],
+      ['Лаунчер не запускает игру?', 'Проверь лог справа в лаунчере. Чаще всего помогает «Переустановить». Если не вышло — скинь лог в поддержку.'],
+      ['Какие системные требования?', 'Windows 10 или 11, от 4 ГБ свободной оперативки для игры. Java ставится лаунчером автоматически.'],
+      ['Можно ли играть на двух ПК?', 'Нет, аккаунт работает на одном компьютере. Для переноса нужен сброс HWID через поддержку.'],
+      ['Могут ли забанить?', 'Полной защиты не бывает. Самый безопасный вариант — аккуратные настройки и легитная игра.'],
+      ['Как открыть меню в игре?', 'Правый Shift. Там же меняются темы, бинды и сохраняются конфиги.'],
+    ];
+    document.getElementById('faq').innerHTML = FAQ.map(([q, a], i) => `
+      <div class="qa"><div class="q"><i>${String(i + 1).padStart(2, '0')}</i>${q}<b>+</b></div><div class="a"><div>${a}</div></div></div>`).join('');
+    document.getElementById('faq').onclick = (e) => { const qa = e.target.closest('.qa'); if (qa) qa.classList.toggle('open'); };
+    reveal();
+  </script>
+</body>
+</html>

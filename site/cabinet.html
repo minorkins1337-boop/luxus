@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Кабинет — LUXURUS CLIENT</title>
+  <link rel="icon" href="/favicon.png" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="bg"><div class="grid"></div></div>
+  <nav class="nav" id="nav"></nav>
+  <main class="page">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <h1>Привет, <span id="u-name">…</span></h1>
+        <p class="muted">Личный кабинет LUXURUS CLIENT</p>
+      </div>
+      <div class="row">
+        <a class="btn hidden" id="admin-btn" href="/admin">Админ-панель</a>
+        <button class="btn btn-danger" id="logout">Выйти</button>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Аккаунт</h3>
+        <div style="margin-top:10px">
+          <div class="kv"><span>Подписка</span><span id="u-sub">—</span></div>
+          <div class="kv"><span>Действует до</span><span id="u-exp">—</span></div>
+          <div class="kv"><span>Привязка к ПК</span><span id="u-hwid">—</span></div>
+          <div class="kv"><span>Запусков</span><span id="u-launch">0</span></div>
+          <div class="kv"><span>Регистрация</span><span id="u-created">—</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Активировать ключ</h3>
+        <p class="muted" style="font-size:14px;margin:8px 0 14px">Введи ключ, полученный после оплаты.</p>
+        <form id="key-form">
+          <input class="input mono" id="key" placeholder="LUX-XXXX-XXXX-XXXX" maxlength="40" required />
+          <button class="btn btn-primary" style="width:100%;margin-top:10px">Активировать</button>
+          <div class="msg" id="key-msg"></div>
+        </form>
+        <a class="btn" style="width:100%;margin-top:4px" id="buy" target="_blank" rel="noopener">Купить ключ</a>
+      </div>
+
+      <div class="card">
+        <h3>Лаунчер</h3>
+        <p class="muted" style="font-size:14px;margin:8px 0 16px">Скачай лаунчер, войди под этим же ником и паролем. Он сам установит Java, Minecraft <span data-cfg="mcVersion">1.21.4</span>, Fabric и клиент.</p>
+        <button class="btn btn-primary" style="width:100%" id="dl-btn">Скачать лаунчер</button>
+        <p class="muted" style="font-size:12px;margin-top:8px" id="dl-note"></p>
+        <p class="muted" style="font-size:12px;margin-top:12px" id="client-ver"></p>
+      </div>
+
+      <div class="card">
+        <h3>Сменить пароль</h3>
+        <form id="pass-form" style="margin-top:12px">
+          <input class="input" id="old-pass" type="password" placeholder="Старый пароль" autocomplete="current-password" required />
+          <input class="input" id="new-pass" type="password" placeholder="Новый пароль" autocomplete="new-password" style="margin-top:8px" required />
+          <button class="btn" style="width:100%;margin-top:10px">Сохранить</button>
+          <div class="msg" id="pass-msg"></div>
+        </form>
+      </div>
+    </div>
+  </main>
+  <script src="/config.js"></script>
+  <script src="/common.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    if (!store.token) location.href = '/login';
+    document.querySelectorAll('[data-cfg]').forEach((el) => { if (LUX[el.dataset.cfg]) el.textContent = LUX[el.dataset.cfg]; });
+    $('buy').href = LUX.buyUrl || LUX.discord;
+
+    function show(user, client) {
+      $('u-name').textContent = user.username;
+      const sub = user.subscription;
+      $('u-sub').innerHTML = sub.active ? `<span class="badge ok">${esc(sub.label)}</span>` : '<span class="badge bad">Нет подписки</span>';
+      $('u-exp').textContent = sub.active ? (sub.expires ? fmtDate(sub.expires) : 'Навсегда') : '—';
+      $('u-hwid').innerHTML = user.hwidBound ? '<span class="badge acc">Привязан</span>' : '<span class="badge">Не привязан</span>';
+      $('u-launch').textContent = user.launches;
+      $('u-created').textContent = fmtDate(user.createdAt);
+      $('admin-btn').classList.toggle('hidden', user.role !== 'admin');
+      const dl = $('dl-btn');
+      const can = sub.active || user.role === 'admin';
+      dl.disabled = !can;
+      dl.style.opacity = can ? '' : '.45';
+      $('dl-note').textContent = can ? '' : 'Лаунчер доступен только с активной подпиской — активируй ключ выше.';
+      if (client) $('client-ver').textContent = 'Версия клиента: ' + client.version;
+    }
+
+    async function load() {
+      try {
+        const d = await api('/user/me');
+        show(d.user, d.client);
+      } catch (e) {
+        location.href = '/login';
+      }
+    }
+
+    $('dl-btn').onclick = async () => {
+      try {
+        const { url } = await api('/user/launcher-link', { method: 'POST' });
+        location.href = url;
+      } catch (e) { toast(e.message); }
+    };
+
+    $('logout').onclick = () => { store.token = null; location.href = '/'; };
+
+    $('key-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const m = $('key-msg');
+      try {
+        const d = await api('/user/activate', { method: 'POST', body: { key: $('key').value } });
+        m.className = 'msg ok';
+        m.textContent = d.days ? `Готово! +${d.days} дн. подписки` : 'Готово! Подписка навсегда';
+        $('key').value = '';
+        show(d.user);
+      } catch (err) {
+        m.className = 'msg err';
+        m.textContent = err.message;
+      }
+    };
+
+    $('pass-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const m = $('pass-msg');
+      try {
+        await api('/user/password', { method: 'POST', body: { oldPassword: $('old-pass').value, newPassword: $('new-pass').value } });
+        m.className = 'msg ok';
+        m.textContent = 'Пароль изменён';
+        e.target.reset();
+      } catch (err) {
+        m.className = 'msg err';
+        m.textContent = err.message;
+      }
+    };
+
+    load();
+  </script>
+</body>
+</html>

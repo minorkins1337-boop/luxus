@@ -1,0 +1,29 @@
+# Render Blueprint: сайт + бэкенд одним сервисом.
+# Диск нужен, чтобы пользователи, ключи и моды не пропадали при перезапуске (тариф Starter и выше).
+services:
+  - type: web
+    name: luxurus-client
+    runtime: node
+    plan: starter
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_USERNAMES
+        sync: false          # впиши свой ник в панели Render
+      - key: KEY_PREFIX
+        value: LUX
+      - key: DATA_DIR
+        value: /var/data/db
+      - key: FILES_DIR
+        value: /var/data/files
+      - key: SITE_DIR
+        value: /opt/render/project/src/site
+    disk:
+      name: luxurus-data
+      mountPath: /var/data
+      sizeGB: 5
